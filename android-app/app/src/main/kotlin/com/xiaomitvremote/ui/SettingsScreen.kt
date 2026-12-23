@@ -193,9 +193,21 @@ private fun SettingsSectionCard(
 private fun InfoRow(label: String, value: String) {
     Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.Top
     ) {
-        Text(label, color = RemoteColors.TextSecondary, fontSize = 13.sp)
-        Text(value, color = RemoteColors.TextPrimary, fontSize = 13.sp, fontWeight = FontWeight.Medium)
+        Text(
+            text = label,
+            color = RemoteColors.TextSecondary,
+            fontSize = 13.sp
+        )
+        Text(
+            text = value,
+            color = RemoteColors.TextPrimary,
+            fontSize = 13.sp,
+            fontWeight = FontWeight.Medium,
+            textAlign = androidx.compose.ui.text.style.TextAlign.End,
+            modifier = Modifier.weight(1f)
+        )
     }
 }

@@ -14,9 +14,7 @@
 
 ## 2. Physical Hardware Test Log
 
-> [!IMPORTANT]
-> The builds in this repository were verified with **11 automated unit & mock-TV integration tests** (`rust-core/tests/protocol_integration.rs`). **No physical Xiaomi TV was attached to the cloud build VM**, so physical hardware entries below remain `Pending real-device test` until tested on actual hardware per [TESTING.md](TESTING.md).
-
-| TV Model | Region | Android TV / Google TV Version | Firmware Version | Open Ports (`6091`/`6466`/`6467`) | Active Protocol | Pairing Result | Supported Controls Verified | Status |
+| TV Model | Region | Android TV / Google TV Version | Firmware Version | Open Ports / Service | Active Protocol | Pairing Result | Verified Behavior | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| *(Record your Xiaomi TV model here)* | *(e.g. ID / Global)* | *(e.g. Android TV 11 / Google TV 12)* | *(from TV Settings → About)* | *(e.g. 6466, 6467)* | *(ATV v2 / MiLink)* | *(Pass / Fail)* | *(D-pad, OK, Back, Home, Vol, Mute, Power, Text)* | **Pending real-device test** |
+| **Xiaomi TV A2 Series** | Indonesia | Android TV (A2 Series stock) | *(not recorded yet)* | TCP `6091` (`com.mitv.milinkservice`) | **Xiaomi MiLink (Experimental · TCP 6091)** | Not required (direct connect, no pairing prompt) | Connected cleanly (`CONNECTED`), Type 4 Code 2 ACK RTT verified (`168 ms`), remote controls reported working smoothly on real hardware | **Verified (MiLink)** |
+| *(Additional models)* | *(e.g. Global)* | *(Android TV / Google TV)* | *(from TV Settings → About)* | *(e.g. 6466, 6467)* | *(Android TV Remote v2)* | *(Pass / Fail)* | *(D-pad, OK, Back, Home, Vol, Mute, Power, Text)* | Pending community test |
