@@ -1,0 +1,49 @@
+[package]
+name = "xiaomi-tv-remote-core"
+version = "2.0.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Lightweight modular Rust core for Xiaomi TV Remote (Android TV Remote v2 + Experimental MiLink)"
+
+[lib]
+name = "xiaomi_tv_remote_core"
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+# Single-threaded async runtime on a dedicated worker thread (lowest RAM & binary size)
+tokio = { version = "1", default-features = false, features = ["rt", "net", "time", "sync", "io-util", "macros"] }
+
+# TLS 1.2 mTLS with custom ServerCertVerifier (certificate pinning + pairing cert capture)
+rustls = { version = "0.23", default-features = false, features = ["ring", "tls12", "std"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12"] }
+rustls-pki-types = "1"
+
+# Protobuf encoding/decoding with varint length framing (Android TV Remote v2 & Polo v2)
+prost = "0.13"
+
+# One-time RSA-2048 identity generation, SHA-256 pairing challenge, and X.509 DER parsing
+rsa = { version = "0.9", features = ["sha2"] }
+sha2 = "0.10"
+rand = "0.8"
+x509-parser = { version = "0.16", default-features = false }
+
+# Bounded mDNS UDP multicast socket configuration
+socket2 = { version = "0.5", features = ["all"] }
+
+# Device registry & FFI event payloads
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni = "0.21"
+
+[dev-dependencies]
+tokio = { version = "1", default-features = false, features = ["rt", "macros", "net", "time", "sync", "io-util"] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
